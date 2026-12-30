@@ -40,6 +40,10 @@ jobs:
           keytool -list -v -keystore debug.keystore -storepass android \
             -alias androiddebugkey | grep SHA1
 
+      - name: Turn off debug mode
+        working-directory: project
+        run: sed -i 's/^    debug {$/&\n      isDebuggable = false/' app/build.gradle.kts
+
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '9.3.1'
